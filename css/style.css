@@ -24,12 +24,11 @@ body {
 .landing {
   min-height: 100vh;
   min-height: 100svh;
-  padding: 32px 6% 72px;
+  padding: 32px 5%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 48px;
+  gap: 40px;
   background: var(--space) url('../assets/images/background.webp') 50% 50% / cover no-repeat;
 }
 
@@ -50,45 +49,49 @@ body {
 /* The holiday logos are round, so they get a narrower box */
 .landing__logo--coin { width: min(76%, 45vh, 420px); }
 
+/* Auto margins center the buttons in the space below the logo */
 .landing__actions {
+  margin: auto 0;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 20px;
+  gap: clamp(20px, 1.6vw, 36px);
 }
 
 .button {
-  width: 310px;
-  padding: 22px 26px 24px;
+  width: clamp(340px, 26vw, 560px);
+  padding: clamp(24px, 1.9vw, 42px) 26px clamp(26px, 2vw, 44px);
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 4px;
-  border: 2px solid var(--orange);
-  border-radius: 16px;
+  text-align: center;
+  border: 3px solid var(--orange);
+  border-radius: clamp(16px, 1.2vw, 24px);
   background: rgba(6, 21, 43, 0.84);
   color: #fff;
   text-decoration: none;
 }
 
 .button strong {
-  font-size: 26px;
+  font-size: clamp(29px, 2.1vw, 46px);
   font-weight: 700;
   font-stretch: 115%;
   line-height: 1.2;
 }
 
-.button span { font-size: 17px; line-height: 1.4; }
+.button span { font-size: clamp(18px, 1.25vw, 27px); line-height: 1.4; }
 
 .button:hover { background: var(--orange); color: var(--navy); }
 .button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 
-@media (max-width: 700px) {
+@media (max-width: 800px) {
   .landing {
     padding: clamp(28px, 10vh, 84px) 20px 40px;
     background-position: 42% 50%;
   }
-  .landing__actions { width: 100%; max-width: 420px; flex-direction: column; gap: 14px; }
-  .button { width: 100%; padding: 18px 22px 20px; gap: 2px; }
-  .button strong { font-size: 23px; }
-  .button span { font-size: 16px; }
+  .landing__actions { width: 100%; max-width: 420px; margin: auto 0 0; flex-direction: column; gap: 14px; }
+  .button { width: 100%; padding: 22px 20px 24px; gap: 2px; }
+  .button strong { font-size: 27px; }
+  .button span { font-size: 17px; }
 }
