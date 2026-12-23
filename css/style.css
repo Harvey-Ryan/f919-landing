@@ -1,243 +1,94 @@
-/* ================================================================
-   VARIABLES
-================================================================= */
+@font-face {
+  font-family: 'Saira';
+  src: url('../assets/fonts/saira.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 50% 125%;
+  font-display: swap;
+}
+
 :root {
-  --bg:         #010408;
-  --space-near: #06111e;
+  --space:  #050b0f;
+  --navy:   #06152b;
+  --orange: #ff6b00;   /* the logo's outline */
 }
 
-/* ================================================================
-   RESET
-================================================================= */
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html, body {
-  height: 100%;
-}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  background: var(--bg);
-  color: rgba(255, 255, 255, 0.82);
-  font-family: 'Courier New', monospace;
-  min-height: 100vh;
-  overflow-x: hidden;
+  background: var(--space);
+  color: #fff;
+  font-family: 'Saira', 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-img { display: block; max-width: 100%; }
-a   { color: inherit; }
-
-/* ================================================================
-   BACKGROUND
-================================================================= */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  background: radial-gradient(
-    ellipse 140% 70% at 50% -5%,
-    var(--space-near) 0%,
-    var(--bg) 55%,
-    #000 100%
-  );
-  pointer-events: none;
-}
-
-/* ================================================================
-   STAR FIELD
-================================================================= */
-.stars {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.star {
-  position: absolute;
-  border-radius: 50%;
-  background: #fff;
-  pointer-events: none;
-  animation: twinkle var(--d, 3s) ease-in-out infinite;
-  animation-delay: var(--delay, 0s);
-}
-
-@keyframes twinkle {
-  0%, 100% { opacity: var(--o, 0.55); }
-  50%       { opacity: calc(var(--o, 0.55) * 0.12); }
-}
-
-/* ================================================================
-   LANDING LAYOUT
-================================================================= */
 .landing {
-  position: relative;
-  z-index: 1;
   min-height: 100vh;
+  min-height: 100svh;
+  padding: 32px 6% 72px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  background: var(--space) url('../assets/images/background.webp') 50% 50% / cover no-repeat;
+}
+
+.landing__heading {
+  width: 100%;
+  display: flex;
   justify-content: center;
-  padding: 3rem 1.5rem;
-  gap: 3rem;
+  line-height: 0;
 }
 
-/* ================================================================
-   HEADER
-================================================================= */
-.landing__header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.6rem;
-  text-align: center;
-}
-
+/* Sized by height so the logo stays in the sky above the horizon */
 .landing__logo {
-  width: 280px;
-  height: 280px;
-  object-fit: contain;
-  border-radius: 50%;
-  filter:
-    drop-shadow(0 0 18px rgba(80, 160, 255, 0.85))
-    drop-shadow(0 0 48px rgba(60, 120, 255, 0.55))
-    drop-shadow(0 0 90px rgba(40, 80, 220, 0.35));
-  animation: logo-pulse 3.5s ease-in-out infinite;
+  display: block;
+  width: min(100%, 69vh, 900px);
+  height: auto;
 }
 
-@keyframes logo-pulse {
-  0%, 100% {
-    filter:
-      drop-shadow(0 0 18px rgba(80, 160, 255, 0.85))
-      drop-shadow(0 0 48px rgba(60, 120, 255, 0.55))
-      drop-shadow(0 0 90px rgba(40, 80, 220, 0.35));
-  }
-  50% {
-    filter:
-      drop-shadow(0 0 28px rgba(100, 180, 255, 1))
-      drop-shadow(0 0 70px rgba(80, 140, 255, 0.75))
-      drop-shadow(0 0 120px rgba(60, 100, 240, 0.5));
-  }
-}
+/* The holiday logos are round, so they get a narrower box */
+.landing__logo--coin { width: min(76%, 45vh, 420px); }
 
-.landing__title {
-  font-family: 'Bebas Neue', 'Impact', sans-serif;
-  font-size: 3.5rem;
-  letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.95);
-  line-height: 1;
-}
-
-.landing__tagline {
-  font-size: 0.6rem;
-  letter-spacing: 0.38em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.3);
-}
-
-/* ================================================================
-   TILES
-================================================================= */
-.landing__tiles {
+.landing__actions {
   display: flex;
-  gap: 1.5rem;
   flex-wrap: wrap;
   justify-content: center;
+  gap: 20px;
 }
 
-.tile {
+.button {
+  width: 310px;
+  padding: 22px 26px 24px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  gap: 4px;
+  border: 2px solid var(--orange);
+  border-radius: 16px;
+  background: rgba(6, 21, 43, 0.84);
+  color: #fff;
   text-decoration: none;
-  color: inherit;
-  width: 280px;
-  padding: 2.25rem 1.75rem;
-  background: rgba(30, 32, 38, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 10px;
-  gap: 0.8rem;
-  box-shadow:
-    inset 1px 1px 0 rgba(255, 255, 255, 0.10),
-    inset -1px -1px 0 rgba(0, 0, 0, 0.55),
-    0 8px 32px rgba(0, 0, 0, 0.5);
-  transition:
-    background   0.25s ease,
-    border-color 0.25s ease,
-    transform    0.25s ease,
-    box-shadow   0.25s ease;
 }
 
-.tile:hover {
-  background: rgba(40, 45, 55, 0.75);
-  border-color: rgba(255, 255, 255, 0.14);
-  transform: translateY(-4px);
-  box-shadow:
-    inset 1px 1px 0 rgba(255, 255, 255, 0.13),
-    inset -1px -1px 0 rgba(0, 0, 0, 0.55),
-    0 16px 48px rgba(0, 0, 0, 0.65);
+.button strong {
+  font-size: 26px;
+  font-weight: 700;
+  font-stretch: 115%;
+  line-height: 1.2;
 }
 
-.tile__icon {
-  width: 44px;
-  height: 44px;
-  color: rgba(255, 255, 255, 0.45);
-  transition: color 0.25s ease;
-}
+.button span { font-size: 17px; line-height: 1.4; }
 
-.tile:hover .tile__icon {
-  color: rgba(255, 255, 255, 0.7);
-}
+.button:hover { background: var(--orange); color: var(--navy); }
+.button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 
-.tile__icon svg {
-  width: 100%;
-  height: 100%;
-}
-
-.tile__heading {
-  font-family: 'Bebas Neue', 'Impact', sans-serif;
-  font-size: 1.55rem;
-  letter-spacing: 0.07em;
-  color: rgba(255, 255, 255, 0.92);
-  line-height: 1.15;
-}
-
-.tile__body {
-  font-size: 0.78rem;
-  line-height: 1.75;
-  color: rgba(255, 255, 255, 0.42);
-  letter-spacing: 0.02em;
-}
-
-.tile__cta {
-  margin-top: 0.4rem;
-  font-size: 0.62rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.28);
-  transition: color 0.2s ease;
-}
-
-.tile:hover .tile__cta {
-  color: rgba(255, 255, 255, 0.65);
-}
-
-/* ================================================================
-   MOBILE
-================================================================= */
-@media (max-width: 640px) {
-  .landing__title {
-    font-size: 2.6rem;
+@media (max-width: 700px) {
+  .landing {
+    padding: clamp(28px, 10vh, 84px) 20px 40px;
+    background-position: 42% 50%;
   }
-
-  .tile {
-    width: 100%;
-    max-width: 340px;
-  }
+  .landing__actions { width: 100%; max-width: 420px; flex-direction: column; gap: 14px; }
+  .button { width: 100%; padding: 18px 22px 20px; gap: 2px; }
+  .button strong { font-size: 23px; }
+  .button span { font-size: 16px; }
 }
